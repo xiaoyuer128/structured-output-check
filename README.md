@@ -83,3 +83,9 @@ This checkpoint pauses feature development. Tests do not exhaust all boundaries,
 ## Release v0.1.0 / 发布版本
 
 MIT licensed. [Installation and complete demo / 安装与完整演示](docs/INSTALLATION.md). Run `python scripts/demo.py`. Platform indexing and Agent auto-activation are not certified by local checks.
+
+## v0.1.1 — 2026-12-01
+
+Bounded input/schema reads to 2 MiB; rejects unpaired Unicode surrogates before output. / 输入及 Schema 最多 2 MiB；拒绝孤立 Unicode 代理字符。
+
+Latest local regression: 23 test methods passed. [Evidence](evals/hardening-2026-12-01.json). Earlier test counts and installation records refer to v0.1.0; its ZIP and pinned commits remain unchanged. These fixes do not establish complete resource isolation or independent Agent accuracy. / 旧安装记录与归档仍属于 v0.1.0，本次不宣称边界穷尽或独立 Agent 效果。
