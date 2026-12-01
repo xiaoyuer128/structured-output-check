@@ -20,9 +20,24 @@ def reject_constant(value):
 
 
 def load(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"),
+    with Path(path).open('rb') as stream:
+        raw = stream.read(2 * 1024 * 1024 + 1)
+    if len(raw) > 2 * 1024 * 1024:
+        raise ValueError('Input exceeds 2 MiB')
+    data = json.loads(raw.decode('utf-8'),
                       object_pairs_hook=pairs, parse_constant=reject_constant,
                       parse_float=finite_float)
+    pending = [data]
+    while pending:
+        item = pending.pop()
+        if isinstance(item, str):
+            if any(0xD800 <= ord(c) <= 0xDFFF for c in item):
+                raise ValueError('Unpaired Unicode surrogate is unsupported')
+        elif isinstance(item, dict):
+            pending.extend(item.keys()); pending.extend(item.values())
+        elif isinstance(item, list):
+            pending.extend(item)
+    return data
 
 
 def finite_float(value):
